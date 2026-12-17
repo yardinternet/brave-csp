@@ -276,7 +276,7 @@ class Basic extends Policy
 		$epHost = env('EP_HOST', '');
 		if (strlen($epHost) > 0 && \sanitize_url($epHost, ['https'])) {
 			// Remove basic auth from the URL if present
-			$urlParts = \wp_parse_url($url);
+			$urlParts = \wp_parse_url($epHost);
 			$epHost = $urlParts['scheme'] . '://' . $urlParts['host'] . (isset($urlParts['port']) ? ':' . $urlParts['port'] : '');
 			$this->addDirective(Directive::CONNECT, $epHost);
 		}
