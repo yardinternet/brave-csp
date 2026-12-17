@@ -148,7 +148,6 @@ class Basic extends Policy
 			->addDirective(Directive::FONT, 'https://use.typekit.net')
 			->addDirective(Directive::STYLE, 'https://*.typekit.net')
 
-
 			// Google Translate
 			->addDirective(Directive::CONNECT, [
 				'https://translate.googleapis.com',
@@ -276,7 +275,7 @@ class Basic extends Policy
 
 		$epHost = env('EP_HOST', '');
 		if (strlen($epHost) > 0 && \sanitize_url($epHost, ['https'])) {
-		// Remove basic auth from the URL if present
+			// Remove basic auth from the URL if present
 			$urlParts = \wp_parse_url($url);
 			$epHost = $urlParts['scheme'] . '://' . $urlParts['host'] . (isset($urlParts['port']) ? ':' . $urlParts['port'] : '');
 			$this->addDirective(Directive::CONNECT, $epHost);
