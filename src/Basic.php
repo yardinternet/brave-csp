@@ -148,12 +148,6 @@ class Basic extends Policy
 			->addDirective(Directive::FONT, 'https://use.typekit.net')
 			->addDirective(Directive::STYLE, 'https://*.typekit.net')
 
-			// ElasticSearch
-			->addDirective(Directive::CONNECT, env('WP_ENV') === 'production' ? 'https://es.elk01.yard.nl/' : 'https://es.test01.yard.nl')
-			->addDirective(
-				Directive::CONNECT,
-				env('WP_ENV') === 'production' ? 'https://elasticsearch-yard.app.owc.shockapp.io' : 'https://elasticsearch-yard-staging.app.owc.shockapp.io'
-			)
 
 			// Google Translate
 			->addDirective(Directive::CONNECT, [
@@ -279,6 +273,14 @@ class Basic extends Policy
 			->addDirective(Directive::FRAME, ['https://consentcdn.cookiebot.com', 'https://consentcdn.cookiebot.eu'])
 			->addDirective(Directive::CONNECT, ['https://consentcdn.cookiebot.com', 'https://consentcdn.cookiebot.eu'])
 			->addDirective(Directive::IMG, ['https://imgsct.cookiebot.com', 'https://imgsct.cookiebot.eu']);
+
+		$epHost = env('EP_HOST', '');
+		if (strlen($epHost) > 0 && \sanitize_url($epHost, ['https'])) {
+		// Remove basic auth from the URL if present
+			$urlParts = \wp_parse_url($url);
+			$epHost = $urlParts['scheme'] . '://' . $urlParts['host'] . (isset($urlParts['port']) ? ':' . $urlParts['port'] : '');
+			$this->addDirective(Directive::CONNECT, $epHost);
+		}
 
 		// Admin side requires unsafe-inline which doesn't work together with nonces or strict-dynamic
 		if (is_admin()) {
