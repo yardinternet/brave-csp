@@ -274,7 +274,7 @@ class Basic extends Policy
 			->addDirective(Directive::IMG, ['https://imgsct.cookiebot.com', 'https://imgsct.cookiebot.eu']);
 
 		$ep = \wp_parse_url(env('EP_HOST', ''));
-		if (is_array($ep) && ($ep['scheme'] ?? '') === 'https' && ! empty($ep['host'])) {
+		if (is_array($ep) && 'https' === ($ep['scheme'] ?? '') && ! empty($ep['host'])) {
 			$this->addDirective(
 				Directive::CONNECT,
 				'https://' . $ep['host'] . (isset($ep['port']) ? ':' . $ep['port'] : '')
