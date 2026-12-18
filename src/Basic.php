@@ -273,12 +273,12 @@ class Basic extends Policy
 			->addDirective(Directive::CONNECT, ['https://consentcdn.cookiebot.com', 'https://consentcdn.cookiebot.eu'])
 			->addDirective(Directive::IMG, ['https://imgsct.cookiebot.com', 'https://imgsct.cookiebot.eu']);
 
-		$epHost = env('EP_HOST', '');
-		if (strlen($epHost) > 0 && \sanitize_url($epHost, ['https'])) {
-			// Remove basic auth from the URL if present
-			$urlParts = \wp_parse_url($epHost);
-			$epHost = $urlParts['scheme'] . '://' . $urlParts['host'] . (isset($urlParts['port']) ? ':' . $urlParts['port'] : '');
-			$this->addDirective(Directive::CONNECT, $epHost);
+		$ep = \wp_parse_url(env('EP_HOST', ''));
+		if (is_array($ep) && ($ep['scheme'] ?? '') === 'https' && ! empty($ep['host'])) {
+			$this->addDirective(
+				Directive::CONNECT,
+				'https://' . $ep['host'] . (isset($ep['port']) ? ':' . $ep['port'] : '')
+			);
 		}
 
 		// Admin side requires unsafe-inline which doesn't work together with nonces or strict-dynamic
