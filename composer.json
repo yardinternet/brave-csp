@@ -5,13 +5,13 @@
 	"license": "EUPL-1.2",
 	"config": {
 		"platform": {
-			"php": "8.2"
+			"php": "8.3"
 		},
 		"sort-packages": true
 	},
 	"require": {
-		"php": ">=8.2",
-		"spatie/laravel-csp": "^2.0"
+		"php": ">=8.3",
+		"spatie/laravel-csp": "^3.0"
 	},
 	"require-dev": {
 		"yard/php-cs-fixer-rules": "^1.0"
